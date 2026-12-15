@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f7">
+  <title>Records</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Records home"><span class="brand-mark" aria-hidden="true">R</span><span>Records</span></a>
+      <span class="topbar-label">WORKSPACE <span aria-hidden="true">/</span> 01</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="heading">
+      <div>
+        <p class="eyebrow">YOUR WORKSPACE <span aria-hidden="true">/</span> RECORDS</p>
+        <h1>Records</h1>
+        <p class="subtitle">A simple place for your entries.</p>
+      </div>
+      <span class="count" id="record-count">-- RECORDS</span>
+    </div>
+
+    <section class="entry-section" aria-labelledby="add-heading">
+      <div class="section-heading">
+        <div><p class="section-number">01 <span aria-hidden="true">/</span> NEW ENTRY</p><h2 id="add-heading">Add a record</h2></div>
+      </div>
+      <form id="record-form">
+        <label for="record-name">Name</label>
+        <div class="form-row">
+          <input id="record-name" name="name" type="text" placeholder="Enter a name" maxlength="255" required autocomplete="off">
+          <button type="submit" id="add-button">Add record <span aria-hidden="true">+</span></button>
+        </div>
+      </form>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="records-section" aria-labelledby="records-heading">
+      <div class="section-heading records-heading">
+        <div><p class="section-number">02 <span aria-hidden="true">/</span> COLLECTION</p><h2 id="records-heading">All records</h2></div>
+        <button class="refresh" type="button" id="refresh-button">Refresh</button>
+      </div>
+      <div class="table-head" aria-hidden="true"><span>NAME</span><span>RECORD ID</span></div>
+      <ul id="record-list" class="record-list" aria-label="Records"></ul>
+      <p class="empty-state" id="empty-state" role="status">Loading records...</p>
+    </section>
+  </main>
+  <footer><span>RECORDS <span aria-hidden="true">/</span> WORKSPACE</span><span>01</span></footer>
+</body>
+</html>
