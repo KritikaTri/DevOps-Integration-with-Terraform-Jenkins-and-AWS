@@ -1,4 +1,5 @@
 .venv/
+.jenkins-venv/
 __pycache__/
 *.py[cod]
 .env
@@ -7,4 +8,5 @@ __pycache__/
 *.tfstate.*
 *.tfvars
 *.tfvars.json
+*.tfplan
 crash.log
