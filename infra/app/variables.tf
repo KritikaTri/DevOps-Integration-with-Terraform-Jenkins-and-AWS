@@ -40,3 +40,33 @@ variable "final_snapshot_identifier" {
   description = "Unique identifier to use for the final database snapshot."
   type        = string
 }
+
+variable "app_repository" {
+  description = "HTTPS URL of the public GitHub repository containing the app."
+  type        = string
+
+  validation {
+    condition     = can(regex("^https://github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+[.]git$", var.app_repository))
+    error_message = "Provide a public GitHub HTTPS repository URL ending in .git."
+  }
+}
+
+variable "app_revision" {
+  description = "Full Git commit SHA to deploy."
+  type        = string
+
+  validation {
+    condition     = can(regex("^[0-9a-f]{40}$", var.app_revision))
+    error_message = "Provide a full lowercase 40-character Git commit SHA."
+  }
+}
+
+variable "database_secret_arn" {
+  description = "ARN of a Secrets Manager secret for the application database user."
+  type        = string
+
+  validation {
+    condition     = can(regex("^arn:[a-z0-9-]+:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[A-Za-z0-9/_+=.@-]+$", var.database_secret_arn))
+    error_message = "Provide a valid Secrets Manager secret ARN."
+  }
+}

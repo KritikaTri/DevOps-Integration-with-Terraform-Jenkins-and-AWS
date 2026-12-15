@@ -189,6 +189,20 @@ resource "aws_iam_role_policy_attachment" "ssm" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
+resource "aws_iam_role_policy" "database_secret" {
+  name = "records-database-secret"
+  role = aws_iam_role.server.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["secretsmanager:GetSecretValue"]
+      Resource = [var.database_secret_arn]
+    }]
+  })
+}
+
 resource "aws_iam_instance_profile" "server" {
   name = "records-instance-profile"
   role = aws_iam_role.server.name
@@ -201,7 +215,13 @@ resource "aws_instance" "app" {
   vpc_security_group_ids      = [aws_security_group.server.id]
   associate_public_ip_address = true
   iam_instance_profile        = aws_iam_instance_profile.server.name
-  user_data                   = file("${path.module}/install-prerequisites.sh")
+  user_data = templatefile("${path.module}/install-prerequisites.sh", {
+    app_repository      = var.app_repository
+    app_revision        = var.app_revision
+    aws_region          = var.aws_region
+    database_host       = aws_db_instance.app.address
+    database_secret_arn = var.database_secret_arn
+  })
   user_data_replace_on_change = true
 
   metadata_options {
@@ -215,7 +235,7 @@ resource "aws_instance" "app" {
     volume_type = "gp3"
   }
 
-  depends_on = [aws_route_table_association.public]
+  depends_on = [aws_route_table_association.public, aws_iam_role_policy.database_secret]
 
   tags = { Name = "records-app" }
 }
