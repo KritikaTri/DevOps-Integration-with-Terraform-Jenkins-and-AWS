@@ -1,0 +1,4 @@
+bucket       = "replace-with-existing-state-bucket"
+key          = "records/application.tfstate"
+region       = "ap-south-1"
+use_lockfile = true

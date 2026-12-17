@@ -8,6 +8,8 @@ Terraform provisions an EC2 application server, a private MySQL database, an HTT
 - An existing public Route 53 hosted zone, with its domain delegated to Route 53.
 - An application domain inside that zone, approved IPv4 access CIDRs, and a unique final database snapshot identifier.
 
+Mumbai is the default region (`ap-south-1`). Replace the values in `terraform.tfvars.example` with real values in an untracked `terraform.tfvars` file when deployment is approved.
+
 Run `terraform init -backend=false` and `terraform validate` in this directory to check the configuration without connecting to AWS. Before planning or applying, create a protected S3 state bucket and run `terraform init -reconfigure -backend-config=PATH` with a local backend configuration file specifying `bucket`, `key`, and `region`. Enable bucket versioning and restrict access; state is encrypted and uses an S3 lock file. Supply `app_domain`, `hosted_zone_id`, `allowed_cidr_blocks`, `final_snapshot_identifier`, `app_repository`, `app_revision`, and `database_secret_arn` through environment variables or a local, untracked Terraform variables file before planning. The repository must be public and the revision must be the full commit SHA containing the deployment launcher.
 
 Run `terraform test` for offline mocked infrastructure tests.

@@ -2,6 +2,8 @@
 
 Terraform provisions a Jenkins server on EC2, an HTTPS load balancer, DNS validation for an ACM certificate, and a Route 53 alias. The instance is managed through AWS Systems Manager; no SSH port is opened.
 
+Mumbai is the default region (`ap-south-1`). Replace the values in `terraform.tfvars.example` with real values in an untracked `terraform.tfvars` file when deployment is approved.
+
 ## Requirements
 
 - Terraform 1.5 or later and AWS credentials with permission to manage the resources.

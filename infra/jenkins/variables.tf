@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "AWS region for the Jenkins infrastructure."
   type        = string
-  default     = "eu-west-1"
+  default     = "ap-south-1"
 }
 
 variable "jenkins_domain" {
